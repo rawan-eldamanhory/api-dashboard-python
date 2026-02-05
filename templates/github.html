@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<div class="card">
+    <h2>🐙 GitHub Repo Stars</h2>
+    <input id="username" placeholder="GitHub username">
+    <button onclick="loadRepos()">Load Chart</button>
+</div>
+
+<div class="card">
+    <div id="chart"></div>
+</div>
+
+<script>
+function loadRepos() {
+    const user = document.getElementById("username").value.trim();
+    if (!user) return;
+
+    fetch(`/api/github/repos/${user}?limit=10`)
+        .then(r => r.json())
+        .then(data => {
+
+            const names = data.map(r => r.name);
+            const stars = data.map(r => r.stars);
+
+            Plotly.newPlot("chart", [{
+                x: names,
+                y: stars,
+                type: "bar"
+            }], {
+                title: `Repo Stars — ${user}`
+            });
+
+        });
+}
+</script>
+
+{% endblock %}

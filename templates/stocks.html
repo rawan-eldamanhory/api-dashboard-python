@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<div class="card">
+    <h2>📈 Stock Price History</h2>
+    <input id="symbol" placeholder="Symbol (AAPL)">
+    <button onclick="loadStock()">Load Chart</button>
+</div>
+
+<div class="card">
+    <div id="chart"></div>
+</div>
+
+<script>
+function loadStock() {
+    const symbol = document.getElementById("symbol").value.trim();
+    if (!symbol) return;
+
+    fetch(`/api/stock/history/${symbol}?days=30`)
+        .then(r => r.json())
+        .then(data => {
+
+            const dates = data.map(d => d.date);
+            const close = data.map(d => d.close);
+
+            Plotly.newPlot("chart", [{
+                x: dates,
+                y: close,
+                type: "scatter",
+                mode: "lines",
+                name: symbol
+            }], {
+                title: `Stock History — ${symbol}`
+            });
+
+        });
+}
+</script>
+
+{% endblock %}

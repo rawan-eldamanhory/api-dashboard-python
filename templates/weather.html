@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<div class="card">
+    <h2>🌤 Weather Forecast Visualization</h2>
+    <input id="city" placeholder="City name">
+    <button onclick="loadWeather()">Load Forecast</button>
+</div>
+
+<div class="card">
+    <div id="chart"></div>
+</div>
+
+<script>
+function loadWeather() {
+    const city = document.getElementById("city").value.trim();
+    if (!city) return;
+
+    fetch(`/api/weather/forecast/${city}`)
+        .then(r => r.json())
+        .then(data => {
+
+            const dates = data.map(d => d.date);
+            const temps = data.map(d => d.temperature);
+
+            Plotly.newPlot("chart", [{
+                x: dates,
+                y: temps,
+                type: "scatter",
+                mode: "lines+markers",
+                name: "Temperature"
+            }], {
+                title: `5-Day Forecast — ${city}`
+            });
+
+        });
+}
+</script>
+
+{% endblock %}

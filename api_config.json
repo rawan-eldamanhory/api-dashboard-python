@@ -1,0 +1,11 @@
+{
+    "weather_api_key": "demo",
+    "stock_api_key": "demo",
+    "github_token": "",
+    "demo_mode": true,
+    "weather_units": "metric",
+    "cache_enabled": true,
+    "_comment_weather": "Get free API key from: https://openweathermap.org/api",
+    "_comment_stock": "Get free API key from: https://www.alphavantage.co/support/#api-key",
+    "_comment_github": "Generate token at: https://github.com/settings/tokens"
+}
