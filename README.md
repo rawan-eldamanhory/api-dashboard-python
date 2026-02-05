@@ -129,27 +129,6 @@ python dashboard.py
 - Visualizations update automatically
 - Responsive design for mobile
 
-### API Wrapper (Programmatic Use)
-
-```python
-from api_wrapper import APIWrapper
-
-# Initialize
-api = APIWrapper()
-
-# Weather
-weather = api.get_weather("London", use_demo=True)
-print(f"Temperature: {weather['temperature']}°C")
-
-# Stocks
-stock = api.get_stock_quote("AAPL", use_demo=True)
-print(f"Price: ${stock['price']}")
-
-# GitHub
-user = api.get_github_user("octocat", use_demo=True)
-print(f"Repos: {user['public_repos']}")
-```
-
 ## API Endpoints
 
 The Flask dashboard provides RESTful endpoints:
@@ -176,42 +155,6 @@ GET /api/github/repos/<username>?limit=10
 ```
 GET /api/status
 ```
-
-## What You Learn
-
-### API Integration
-✅ Making HTTP requests with requests library
-✅ Handling JSON responses
-✅ API authentication (headers, tokens, keys)
-✅ Error handling for network issues
-✅ Rate limiting and delays
-
-### Web Development
-✅ Flask web framework basics
-✅ RESTful API design
-✅ HTML templates with Jinja2
-✅ CSS styling and responsive design
-✅ JavaScript fetch() API
-
-### Data Visualization
-✅ Plotly for interactive charts
-✅ Chart.js for simple charts
-✅ Line charts (weather forecasts)
-✅ Candlestick charts (stock prices)
-✅ Pie charts (language distribution)
-
-### CLI Development
-✅ Menu-driven interfaces
-✅ User input handling
-✅ Formatted terminal output
-✅ Interactive prompts
-
-### Software Engineering
-✅ Class-based design (OOP)
-✅ Separation of concerns
-✅ Configuration management
-✅ Error handling patterns
-✅ Code documentation
 
 ## Testing
 
@@ -262,7 +205,7 @@ Volume: 52,345,100
 - Demo data badges for clarity
   
 
-## 💡 Future Enhancements
+## Future Enhancements
 
 Ideas to extend the project:
 
@@ -276,41 +219,7 @@ Ideas to extend the project:
 8. **Mobile App**: React Native version
 9. **Docker**: Containerized deployment
 10. **Cloud**: Deploy to Heroku/AWS
-
-## API Documentation
-
-### APIWrapper Class
-
-**Methods:**
-
-**Weather:**
-- `get_weather(city, use_demo=False)` - Current weather
-- `get_weather_forecast(city, days=5, use_demo=False)` - Forecast
-
-**Stocks:**
-- `get_stock_quote(symbol, use_demo=False)` - Stock quote
-- `get_stock_history(symbol, days=30, use_demo=False)` - Price history
-
-**GitHub:**
-- `get_github_user(username, use_demo=False)` - User profile
-- `get_github_repos(username, limit=10, use_demo=False)` - Repositories
-
-## Use Cases
-
-1. **Learning Project**: Demonstrate API integration skills
-2. **Portfolio**: Showcase web development abilities
-3. **Personal Tool**: Track weather, stocks, developers
-4. **Teaching**: Educational resource for APIs
-5. **Prototype**: Base for larger dashboard projects
-
-## License
-
-This is an educational project - use and modify freely for learning!
-
-## Contributing
-
-This is a learning project, but suggestions welcome!
-
+    
 ---
 
 **Built with Python  - Flask - Plotly**
